@@ -308,24 +308,7 @@ UPLOAD_DIR=./uploads
 - [ ] 📹 Video session recording & playback
 - [ ] 🏆 Leaderboard & community benchmarking
 
----
 
-## 🤝 Contributing
-
-Contributions are what make the open-source community thrive. Any contribution you make is **greatly appreciated**!
-
-```bash
-# 1. Fork the repo
-# 2. Create your feature branch
-git checkout -b feature/AmazingFeature
-
-# 3. Commit your changes
-git commit -m 'feat: Add some AmazingFeature'
-
-# 4. Push to your branch
-git push origin feature/AmazingFeature
-
-# 5. Open a Pull Request 🎉
 
 ## 👨‍💻 Author
 
