@@ -316,9 +316,8 @@ UPLOAD_DIR=./uploads
 
 **Built with ❤️ by the Aditya Sharma**
 
-[![GitHub](https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github)](https://github.com/your-username)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://linkedin.com/in/your-profile)
-[![Twitter](https://img.shields.io/badge/Twitter-Follow-1DA1F2?style=for-the-badge&logo=twitter&logoColor=white)](https://twitter.com/your-handle)
+[![GitHub](https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github)](https://github.com/Aditya-Sharma-Aiml/Intellix)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/aditya-sharma-aiml/)
 
 </div>
 
@@ -332,6 +331,6 @@ UPLOAD_DIR=./uploads
 
 <br/>
 
-[![Live Demo](https://img.shields.io/badge/🚀%20Try%20Intellix%20Now-6366f1?style=for-the-badge&logoColor=white)](https://intellix-ai.vercel.app)
+[![Live Demo](https://img.shields.io/badge/🚀%20Try%20Intellix%20Now-6366f1?style=for-the-badge&logoColor=white)]( https://intellix-ai-aditya.onrender.com)
 
 </div>
