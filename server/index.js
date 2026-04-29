@@ -29,6 +29,7 @@ app.use(helmet()); // Security headers
 const allowedOrigins = [
   "http://localhost:5173",
   "http://localhost:5174",
+"https://intellix-ai-aditya.onrender.com",
   process.env.FRONTEND_URL || "https://intellix-ai-aditya.onrender.com",
 ];
 
