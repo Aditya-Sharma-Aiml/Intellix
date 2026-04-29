@@ -14,9 +14,9 @@ import InterviewReport from "./pages/InterviewReport";
 // Get API URL from environment or use default
 const getServerUrl = () => {
   if (import.meta.env.PROD) {
-    return import.meta.env.VITE_API_URL || "https://api.intellix.com";
+    return import.meta.env.VITE_API_URL || "https://intellix-h3la.onrender.com";
   }
-  return import.meta.env.VITE_API_URL || "http://localhost:8000";
+  return import.meta.env.VITE_API_URL || "https://intellix-h3la.onrender.com";
 };
 
 export const ServerUrl = getServerUrl();
