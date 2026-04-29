@@ -1,133 +1,354 @@
-# Intellix - AI-Powered Interview Preparation Platform
+<div align="center">
 
-Intellix is a comprehensive, AI-driven mock interview platform designed to help professionals improve their communication skills, technical depth, and professional confidence. It analyzes resumes, generates tailored interview questions, conducts dynamic voice-interactive sessions, and provides detailed feedback and reports.
+<br/>
+
+```
+██╗███╗   ██╗████████╗███████╗██╗     ██╗     ██╗██╗  ██╗
+██║████╗  ██║╚══██╔══╝██╔════╝██║     ██║     ██║╚██╗██╔╝
+██║██╔██╗ ██║   ██║   █████╗  ██║     ██║     ██║ ╚███╔╝ 
+██║██║╚██╗██║   ██║   ██╔══╝  ██║     ██║     ██║ ██╔██╗ 
+██║██║ ╚████║   ██║   ███████╗███████╗███████╗██║██╔╝ ██╗
+╚═╝╚═╝  ╚═══╝   ╚═╝   ╚══════╝╚══════╝╚══════╝╚═╝╚═╝  ╚═╝
+```
+
+### *Where Your Dream Job Begins — One Interview at a Time*
+
+<br/>
+
+[![Live Demo](https://img.shields.io/badge/🌐%20Live%20Demo-Visit%20Intellix-6366f1?style=for-the-badge&logoColor=white)]( https://intellix-ai-aditya.onrender.com)
+[![License](https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge)](LICENSE)
+[![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://reactjs.org)
+[![Node.js](https://img.shields.io/badge/Node.js-Express-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org)
+[![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://mongodb.com)
+[![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-ff6b6b?style=for-the-badge)](CONTRIBUTING.md)
+
+<br/>
+
+> **Intellix** is a next-generation, AI-powered mock interview platform that transforms the way professionals prepare for career-defining moments. Upload your resume, let the AI dissect your profile, and step into a fully dynamic, voice-interactive interview experience — complete with real-time feedback, personalized reports, and a clear roadmap to your dream job.
+
+<br/>
 
 ---
 
-## 🚀 Features & Functionality
+</div>
 
-### Core Features
-- **AI Resume Analysis**: Upload a resume (PDF/DOCX) to automatically extract the candidate's Role, Experience Level, Top Skills, and Key Projects.
-- **Dynamic Interview Generation**: Uses OpenRouter AI models to generate 10 highly tailored interview questions based on the resume analysis (progressive difficulty: Easy, Medium, Hard).
-- **Voice-Interactive Sessions**: Features real-time Speech-to-Text (capturing user answers via system/Bluetooth mic) and Text-to-Speech (AI reads out the feedback).
-- **Instant AI Feedback**: Evaluates spoken answers instantly, providing actionable feedback and ideal responses.
-- **Comprehensive Reporting**: Generates a detailed breakdown of the interview, highlighting strengths, areas for improvement, and overall performance metrics.
-- **Credit-Based Economy**: Integrated Razorpay payment gateway to purchase credits, with automated deductions per interview.
-- **Secure Authentication**: Robust JWT-based authentication with secure cookie management.
+## 📸 Preview
+
+<div align="center">
+
+| 🏠 Dashboard | 🎙️ Live Interview | 📊 Performance Report |
+|:---:|:---:|:---:|
+| *AI-driven home hub* | *Voice-interactive session* | *Detailed analytics* |
+
+</div>
+
+---
+
+## ✨ Why Intellix?
+
+Most mock interview tools give you a generic question bank. **Intellix gives you a personalized AI interviewer** that actually reads your resume, understands your background, and challenges you at precisely the right level.
+
+```
+📄 Upload Resume  →  🤖 AI Analyzes Profile  →  🎙️ Dynamic Interview  →  📊 Deep Feedback  →  🚀 Get Hired
+```
+
+---
+
+## 🚀 Core Features
+
+<table>
+<tr>
+<td width="50%">
+
+### 🧠 AI Resume Analysis
+Upload a PDF or DOCX and our AI instantly extracts:
+- 🎯 **Role & Seniority Level**
+- 💡 **Top Technical Skills**
+- 🏗️ **Key Projects & Achievements**
+- 📈 **Experience Mapping**
+
+</td>
+<td width="50%">
+
+### 🎯 Dynamic Question Generation
+No two interviews are the same:
+- 10 hyper-personalized questions
+- **Progressive difficulty**: Easy → Medium → Hard
+- Powered by **OpenRouter LLMs**
+- Context-aware follow-ups
+
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+### 🎙️ Voice-Interactive Sessions
+A truly immersive experience:
+- **Real-time Speech-to-Text** (System & Bluetooth mic)
+- **Text-to-Speech** AI feedback delivery
+- Natural conversational flow
+- Zero typing required
+
+</td>
+<td width="50%">
+
+### ⚡ Instant AI Feedback
+Get smarter after every answer:
+- Actionable, specific feedback
+- Ideal answer benchmarking
+- Tone & confidence analysis
+- Timestamped session logs
+
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+### 📊 Comprehensive Performance Reports
+Know exactly where you stand:
+- Strengths & improvement areas
+- Per-question breakdown
+- Overall performance score
+- Downloadable PDF reports
+
+</td>
+<td width="50%">
+
+### 💳 Credit-Based Economy
+Fair, transparent pricing:
+- **Razorpay** payment integration
+- Auto credit deduction per session
+- Purchase credits seamlessly
+- Full transaction history
+
+</td>
+</tr>
+</table>
 
 ---
 
 ## 💻 Tech Stack
 
-### Frontend (Client)
-- **Framework**: React.js (Vite)
-- **Styling**: TailwindCSS & Framer Motion (Animations)
-- **State Management**: Redux Toolkit
-- **Routing**: React Router DOM
-- **Icons**: React Icons (Lucide/Bootstrap)
+### Frontend
+| Technology | Purpose |
+|---|---|
+| ⚡ **React.js + Vite** | Fast, modern SPA framework |
+| 🎨 **TailwindCSS** | Utility-first styling |
+| 🎭 **Framer Motion** | Smooth, professional animations |
+| 🗃️ **Redux Toolkit** | Predictable state management |
+| 🔗 **React Router DOM** | Client-side navigation |
+| 🎯 **React Icons** | Lucide & Bootstrap icon sets |
 
-### Backend (Server)
-- **Runtime**: Node.js & Express.js
-- **Database**: MongoDB (Mongoose)
-- **AI Engine**: OpenRouter API (LLM Integration)
-- **Payment Gateway**: Razorpay
-- **Authentication**: JWT & Cookie-Parser
-- **File Upload**: Multer
+### Backend
+| Technology | Purpose |
+|---|---|
+| 🟢 **Node.js + Express.js** | High-performance REST API |
+| 🍃 **MongoDB + Mongoose** | Flexible NoSQL data layer |
+| 🤖 **OpenRouter API** | LLM integration for AI features |
+| 💰 **Razorpay** | Secure payment gateway |
+| 🔐 **JWT + Cookie-Parser** | Stateless, secure authentication |
+| 📁 **Multer** | Resume file handling & uploads |
 
 ---
 
-## 🏗️ Architecture & Folder Structure
+## 🏗️ Project Architecture
 
-```text
+```
 Intellix/
-├── client/                     # React Frontend
+├── 📁 client/                    # ⚛️  React Frontend (Vite)
 │   ├── src/
-│   │   ├── components/         # Reusable UI components (Navbar, Footer, Steps)
-│   │   ├── pages/              # Main Route Pages (Home, Auth, Pricing, Reports)
-│   │   ├── redux/              # Global state management
-│   │   └── App.jsx             # Main Application routing
-│   ├── .env.development        # Frontend environment configurations
-│   └── package.json            # Frontend dependencies
-├── server/                     # Express Backend
-│   ├── controllers/            # Core business logic (auth, interview, payment)
-│   ├── middlewares/            # Auth protection & error handling
-│   ├── models/                 # MongoDB schemas (User, Interview, Payment)
-│   ├── routes/                 # API endpoint routing
-│   ├── .env                    # Backend secrets
-│   └── index.js                # Server entry point
-└── README.md                   # Project documentation
+│   │   ├── 🧩 components/        # Reusable UI (Navbar, Footer, Steps)
+│   │   ├── 📄 pages/             # Route-level views
+│   │   ├── 🗃️  store/            # Redux Toolkit slices & store
+│   │   ├── 🔗 hooks/             # Custom React hooks
+│   │   ├── 🌐 services/          # API call abstractions
+│   │   └── 🎨 assets/            # Static files & images
+│   ├── index.html
+│   └── vite.config.js
+│
+├── 📁 server/                    # 🟢 Node.js + Express Backend
+│   ├── 🔌 routes/                # API route definitions
+│   ├── 🎮 controllers/           # Business logic handlers
+│   ├── 🗄️  models/               # Mongoose schemas
+│   ├── 🛡️  middleware/           # Auth, error handling, file upload
+│   ├── 🤖 services/              # OpenRouter & Razorpay integrations
+│   ├── ⚙️  config/               # DB connection, env config
+│   └── server.js                 # Entry point
+│
+├── .env.example                  # Environment variable template
+├── README.md
+└── package.json
 ```
 
 ---
 
-## ⚙️ Installation & Quick Start
+## ⚙️ Getting Started
 
 ### Prerequisites
-- Node.js (v16+)
-- MongoDB connection string
-- OpenRouter API Key
-- Razorpay API Keys
 
-### 1. Clone & Install Dependencies
+Make sure you have these installed:
+
 ```bash
-# Install Server Dependencies
-cd server
-npm install
-
-# Install Client Dependencies
-cd ../client
-npm install
+node  >= 18.0.0
+npm   >= 9.0.0
+# MongoDB instance (local or Atlas)
 ```
 
-### 2. Configure Environment Variables
-Create a `.env` file in the **server** directory:
-```env
-PORT=3000
-MONGODB_URI=your_mongodb_uri
-JWT_SECRET=your_jwt_secret
-OPENROUTER_API_KEY=your_openrouter_key
-RAZORPAY_KEY_ID=your_razorpay_key
-RAZORPAY_KEY_SECRET=your_razorpay_secret
-CLIENT_URL=http://localhost:5173
+### 🔧 Installation
+
+**1. Clone the repository**
+```bash
+git clone https://github.com/your-username/intellix.git
+cd intellix
 ```
 
-Create a `.env.development` file in the **client** directory:
-```env
-VITE_API_URL=http://localhost:3000
-VITE_RAZORPAY_KEY_ID=your_razorpay_key
-```
-
-### 3. Run the Development Servers
-Open two terminals:
-
-**Terminal 1 (Backend)**
+**2. Setup the Backend**
 ```bash
 cd server
+npm install
+cp .env.example .env   # Fill in your credentials
 npm run dev
 ```
 
-**Terminal 2 (Frontend)**
+**3. Setup the Frontend**
 ```bash
 cd client
+npm install
 npm run dev
 ```
 
-The app will be available at `http://localhost:5173`.
+**4. Open in browser**
+```
+Frontend → http://localhost:5173
+Backend  → http://localhost:5000
+```
 
 ---
 
-## 🔌 Core APIs & Data Flow
+## 🔐 Environment Variables
 
-- **POST `/api/auth/register`**: Registers a new user and issues a JWT cookie.
-- **POST `/api/interview/resume`**: Accepts a multipart/form-data upload via Multer, extracts text, and queries the AI to return structured JSON containing Role, Skills, and Projects.
-- **POST `/api/interview/generate-questions`**: Accepts the analyzed resume data and generates exactly 10 progressive questions. Deducts 50 credits.
-- **POST `/api/interview/submit-answer`**: Submits a user's transcribed voice answer to the AI, calculates the score, and generates immediate feedback.
-- **POST `/api/payment/create-order`**: Initiates a Razorpay order for purchasing credits.
-- **POST `/api/payment/verify`**: Verifies the Razorpay signature and increments the user's credits atomically.
+Create a `.env` file in the `/server` directory:
+
+```env
+# ── Application ────────────────────────────────
+PORT=5000
+NODE_ENV=development
+
+# ── Database ────────────────────────────────────
+MONGODB_URI=mongodb+srv://<user>:<pass>@cluster.mongodb.net/intellix
+
+# ── Authentication ───────────────────────────────
+JWT_SECRET=your_super_secret_jwt_key
+JWT_EXPIRES_IN=7d
+
+# ── AI Engine ────────────────────────────────────
+OPENROUTER_API_KEY=your_openrouter_api_key
+OPENROUTER_MODEL=openai/gpt-4o
+
+# ── Payment Gateway ──────────────────────────────
+RAZORPAY_KEY_ID=your_razorpay_key_id
+RAZORPAY_KEY_SECRET=your_razorpay_key_secret
+
+# ── File Upload ──────────────────────────────────
+MAX_FILE_SIZE=5mb
+UPLOAD_DIR=./uploads
+```
 
 ---
 
-## 🔒 Important Notes & Best Practices
-- **Security Check**: This application utilizes strict ownership checks on all interview data, preventing Broken Object Level Authorization (IDOR) vulnerabilities.
-- **Data Unwrapping**: The backend adheres to a standardized response format: `{ success: true, data: { ... } }`.
-- **Media Streams**: The interview component explicitly requests `getUserMedia` on mount to ensure Bluetooth microphones and native system audio hardware successfully bind to the WebKit Speech Recognition API.
+## 🔌 API Endpoints
+
+<details>
+<summary><b>🔐 Authentication</b></summary>
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `POST` | `/api/auth/register` | Register new user |
+| `POST` | `/api/auth/login` | Login & get JWT cookie |
+| `POST` | `/api/auth/logout` | Clear session |
+| `GET`  | `/api/auth/me` | Get current user profile |
+
+</details>
+
+<details>
+<summary><b>🤖 Interview Engine</b></summary>
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `POST` | `/api/interview/analyze` | Upload resume & analyze |
+| `POST` | `/api/interview/generate` | Generate tailored questions |
+| `POST` | `/api/interview/feedback` | Submit answer & get feedback |
+| `GET`  | `/api/interview/report/:id` | Fetch full session report |
+
+</details>
+
+<details>
+<summary><b>💳 Credits & Payments</b></summary>
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `GET`  | `/api/credits/balance` | Get credit balance |
+| `POST` | `/api/payments/order` | Create Razorpay order |
+| `POST` | `/api/payments/verify` | Verify & credit account |
+
+</details>
+
+---
+
+## 🛣️ Roadmap
+
+- [x] 🎙️ Voice-interactive interview sessions
+- [x] 🤖 Resume-based question generation
+- [x] 💳 Razorpay credit integration
+- [x] 📊 Detailed performance reporting
+- [ ] 🌍 Multi-language support
+- [ ] 📱 Mobile app (React Native)
+- [ ] 👥 Peer mock interview mode
+- [ ] 🧑‍💼 Company-specific interview tracks
+- [ ] 📹 Video session recording & playback
+- [ ] 🏆 Leaderboard & community benchmarking
+
+---
+
+## 🤝 Contributing
+
+Contributions are what make the open-source community thrive. Any contribution you make is **greatly appreciated**!
+
+```bash
+# 1. Fork the repo
+# 2. Create your feature branch
+git checkout -b feature/AmazingFeature
+
+# 3. Commit your changes
+git commit -m 'feat: Add some AmazingFeature'
+
+# 4. Push to your branch
+git push origin feature/AmazingFeature
+
+# 5. Open a Pull Request 🎉
+
+## 👨‍💻 Author
+
+<div align="center">
+
+**Built with ❤️ by the Aditya Sharma**
+
+[![GitHub](https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github)](https://github.com/your-username)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://linkedin.com/in/your-profile)
+[![Twitter](https://img.shields.io/badge/Twitter-Follow-1DA1F2?style=for-the-badge&logo=twitter&logoColor=white)](https://twitter.com/your-handle)
+
+</div>
+
+---
+
+<div align="center">
+
+### ⭐ Star this repo if Intellix helped you land that job!
+
+*"The secret of getting ahead is getting started."* — Mark Twain
+
+<br/>
+
+[![Live Demo](https://img.shields.io/badge/🚀%20Try%20Intellix%20Now-6366f1?style=for-the-badge&logoColor=white)](https://intellix-ai.vercel.app)
+
+</div>
