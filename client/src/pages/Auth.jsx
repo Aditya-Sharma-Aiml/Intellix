@@ -22,28 +22,31 @@ function Auth({ isModel = false }) {
       let name = User.displayName;
       let email = User.email;
 
+      const MAX_RETRY_ATTEMPTS = 3;
+      const RETRY_DELAY_MS = 2000;
+
       let result;
-      let lastError;
-      for (let attempt = 0; attempt < 3; attempt++) {
+      let retryError;
+      for (let attempt = 0; attempt < MAX_RETRY_ATTEMPTS; attempt++) {
         try {
           result = await axios.post(
             ServerUrl + "/api/auth/google",
             { name, email },
             { withCredentials: true },
           );
-          lastError = null;
+          retryError = null;
           break;
         } catch (axiosError) {
-          lastError = axiosError;
-          if (!axiosError.response && attempt < 2) {
-            await new Promise((resolve) => setTimeout(resolve, 2000));
+          retryError = axiosError;
+          if (!axiosError.response && attempt < MAX_RETRY_ATTEMPTS - 1) {
+            await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY_MS));
           } else {
             break;
           }
         }
       }
 
-      if (lastError) throw lastError;
+      if (retryError) throw retryError;
       dispatch(setUserData(result.data.data || result.data));
     } catch (error) {
       console.error("Login Error:", error);
