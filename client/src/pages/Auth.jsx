@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { BsRobot } from "react-icons/bs";
 import { IoSparkles } from "react-icons/io5";
 import { motion } from "motion/react";
@@ -11,25 +11,49 @@ import { useDispatch } from "react-redux";
 import { setUserData } from "../redux/userSlice";
 function Auth({ isModel = false }) {
   const dispatch = useDispatch();
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleGoogleAuth = async () => {
+    if (isLoading) return;
+    setIsLoading(true);
     try {
       const response = await signInWithPopup(auth, provider);
       let User = response.user;
       let name = User.displayName;
       let email = User.email;
-      const result = await axios.post(
-        ServerUrl + "/api/auth/google",
-        { name, email },
-        { withCredentials: true },
-      );
+
+      let result;
+      let lastError;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          result = await axios.post(
+            ServerUrl + "/api/auth/google",
+            { name, email },
+            { withCredentials: true },
+          );
+          lastError = null;
+          break;
+        } catch (axiosError) {
+          lastError = axiosError;
+          if (!axiosError.response && attempt < 2) {
+            await new Promise((resolve) => setTimeout(resolve, 2000));
+          } else {
+            break;
+          }
+        }
+      }
+
+      if (lastError) throw lastError;
       dispatch(setUserData(result.data.data || result.data));
     } catch (error) {
       console.error("Login Error:", error);
-      alert(
-        "Login failed: " + (error.response?.data?.message || error.message),
-      );
+      const message = !error.response
+        ? "Server is unavailable. Please try again in a moment."
+        : error.response?.data?.message || error.message;
+      alert("Login failed: " + message);
       dispatch(setUserData(null));
+    } finally {
+      setIsLoading(false);
     }
   };
   return (
@@ -74,12 +98,19 @@ function Auth({ isModel = false }) {
 
         <motion.button
           onClick={handleGoogleAuth}
-          whileHover={{ opacity: 0.9, scale: 1.03 }}
-          whileTap={{ opacity: 1, scale: 0.98 }}
-          className="w-full flex items-center justify-center gap-3 py-3 bg-black text-white rounded-full shadow-md "
+          disabled={isLoading}
+          whileHover={{ opacity: isLoading ? 1 : 0.9, scale: isLoading ? 1 : 1.03 }}
+          whileTap={{ opacity: 1, scale: isLoading ? 1 : 0.98 }}
+          className="w-full flex items-center justify-center gap-3 py-3 bg-black text-white rounded-full shadow-md disabled:opacity-70 disabled:cursor-not-allowed"
         >
-          <FcGoogle size={20} />
-          Continue with Google
+          {isLoading ? (
+            "Signing in..."
+          ) : (
+            <>
+              <FcGoogle size={20} />
+              Continue with Google
+            </>
+          )}
         </motion.button>
       </motion.div>
     </div>
