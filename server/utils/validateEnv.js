@@ -1,7 +1,6 @@
 // Validate required environment variables
 export const validateEnv = () => {
   const required = [
-    "PORT",
     "MONGODB_URL",
     "JWT_SECRET",
     "OPEN_ROUTER_API_KEY",
@@ -12,9 +11,13 @@ export const validateEnv = () => {
   const missing = required.filter((key) => !process.env[key]);
 
   if (missing.length > 0) {
-    console.error("❌ Missing environment variables:", missing);
+    console.error("❌ Missing required environment variables:", missing);
+    console.error(
+      "⚠️  Application will not function properly without these variables",
+    );
     process.exit(1);
   }
 
   console.log("✅ All required environment variables are present");
+  console.log("🔧 Environment:", process.env.NODE_ENV || "development");
 };

@@ -3,6 +3,11 @@ import mongoose from "mongoose";
 const connectDb = async () => {
   try {
     console.log("🔄 Attempting to connect to MongoDB Atlas...");
+
+    if (!process.env.MONGODB_URL) {
+      throw new Error("MONGODB_URL environment variable is not set");
+    }
+
     console.log(
       "Connection string:",
       process.env.MONGODB_URL.substring(0, 50) + "...",
