@@ -6,6 +6,12 @@ import validator from "validator";
 export const googleAuth = asyncHandler(async (req, res) => {
   const { name, email } = req.body;
 
+  console.log("🔐 Google Auth Request Received");
+  console.log("📧 Email:", email);
+  console.log("👤 Name:", name);
+  console.log("🌐 Origin:", req.headers.origin);
+  console.log("🔗 Referer:", req.headers.referer);
+
   // Validate email
   if (!email || !validator.isEmail(email)) {
     throw new AppError("Valid email is required", 400);
