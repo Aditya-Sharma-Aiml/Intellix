@@ -101,11 +101,32 @@ app.get("/health", (req, res) => {
 
 // Test endpoint to verify API connectivity
 app.get("/api/test", (req, res) => {
+  console.log("🧪 Test endpoint called");
+  console.log("Origin:", req.headers.origin);
+  console.log("User-Agent:", req.headers["user-agent"]);
+  
   res.json({
     success: true,
     message: "API is working correctly",
     timestamp: new Date(),
     environment: process.env.NODE_ENV,
+    corsHeaders: {
+      "Access-Control-Allow-Origin": req.headers.origin,
+      "Access-Control-Allow-Credentials": "true",
+    },
+  });
+});
+
+// Debug endpoint
+app.post("/api/test/auth", (req, res) => {
+  console.log("🧪 Test auth endpoint called");
+  console.log("Request body:", req.body);
+  console.log("Origin:", req.headers.origin);
+  
+  res.json({
+    success: true,
+    message: "Auth endpoint is responding",
+    received: req.body,
   });
 });
 
@@ -120,7 +141,7 @@ app.use(errorMiddleware);
 const PORT = process.env.PORT || 8000;
 const NODE_ENV = process.env.NODE_ENV || "development";
 
-app.listen(PORT, () => {
+const server = app.listen(PORT, () => {
   const baseUrl =
     NODE_ENV === "production"
       ? process.env.BACKEND_URL || "https://intellix-ai-aditya.onrender.com"
@@ -129,5 +150,24 @@ app.listen(PORT, () => {
   console.log(`✅ Server running on port ${PORT}`);
   console.log(`📍 Server URL: ${baseUrl}`);
   console.log(`🌍 Environment: ${NODE_ENV}`);
-  connectDb();
+  
+  // Connect to database (non-blocking, will retry on failure)
+  connectDb().catch((err) => {
+    console.error("Initial DB connection failed, retrying...", err.message);
+  });
+});
+
+// Handle server errors
+server.on("error", (err) => {
+  console.error("❌ Server error:", err);
+  process.exit(1);
+});
+
+// Graceful shutdown
+process.on("SIGTERM", () => {
+  console.log("SIGTERM received, shutting down gracefully...");
+  server.close(() => {
+    console.log("Server closed");
+    process.exit(0);
+  });
 });

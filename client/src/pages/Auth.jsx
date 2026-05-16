@@ -9,6 +9,33 @@ import axios from "axios";
 import { ServerUrl } from "../App";
 import { useDispatch } from "react-redux";
 import { setUserData } from "../redux/userSlice";
+
+// Configure axios
+axios.defaults.withCredentials = true;
+axios.interceptors.request.use(
+  (config) => {
+    console.log("📤 Making request to:", config.url);
+    console.log("📊 Request config:", config);
+    return config;
+  },
+  (error) => {
+    console.error("❌ Request config error:", error);
+    return Promise.reject(error);
+  }
+);
+
+axios.interceptors.response.use(
+  (response) => {
+    console.log("✅ Response received:", response);
+    return response;
+  },
+  (error) => {
+    console.error("❌ Response error:", error);
+    console.error("Error response:", error.response);
+    return Promise.reject(error);
+  }
+);
+
 function Auth({ isModel = false }) {
   const dispatch = useDispatch();
 
@@ -16,35 +43,58 @@ function Auth({ isModel = false }) {
     try {
       console.log("🔐 Starting Google Auth...");
       console.log("🌐 API Server URL:", ServerUrl);
-
+      console.log("📍 Frontend URL:", window.location.origin);
+      console.log("🔗 Full endpoint:", ServerUrl + "/api/auth/google");
+      
       const response = await signInWithPopup(auth, provider);
       let User = response.user;
       let name = User.displayName;
       let email = User.email;
-
+      
       console.log("✅ Firebase Auth successful");
       console.log("📧 User email:", email);
-
+      
+      console.log("📤 Sending to backend:", {
+        url: ServerUrl + "/api/auth/google",
+        name,
+        email,
+      });
+      
       const result = await axios.post(
         ServerUrl + "/api/auth/google",
         { name, email },
-        { withCredentials: true },
+        { 
+          withCredentials: true,
+          headers: {
+            "Content-Type": "application/json",
+          }
+        },
       );
-
+      
       console.log("✅ Backend auth successful:", result.data);
       dispatch(setUserData(result.data.data || result.data));
+      
     } catch (error) {
       console.error("❌ Login Error Details:");
       console.error("Error type:", error.constructor.name);
       console.error("Error message:", error.message);
       console.error("Response status:", error.response?.status);
       console.error("Response data:", error.response?.data);
+      console.error("Request URL:", error.request?.url);
+      console.error("Request config:", error.config);
       console.error("Full error:", error);
-
-      const errorMsg =
-        error.response?.data?.message ||
-        error.message ||
-        "Network Error - Please check your connection";
+      
+      let errorMsg = error.message;
+      if (error.response?.data?.message) {
+        errorMsg = error.response.data.message;
+      } else if (error.response?.status === 404) {
+        errorMsg = "Backend API endpoint not found (404)";
+      } else if (error.response?.status === 0 || error.code === "ERR_NETWORK") {
+        errorMsg = "Cannot reach the backend server - Network Error";
+      } else if (!error.response) {
+        errorMsg = "No response from server - Please check if backend is running";
+      }
+      
       alert("Login failed: " + errorMsg);
       dispatch(setUserData(null));
     }
