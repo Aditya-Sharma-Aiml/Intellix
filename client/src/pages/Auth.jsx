@@ -21,7 +21,7 @@ axios.interceptors.request.use(
   (error) => {
     console.error("❌ Request config error:", error);
     return Promise.reject(error);
-  }
+  },
 );
 
 axios.interceptors.response.use(
@@ -33,7 +33,7 @@ axios.interceptors.response.use(
     console.error("❌ Response error:", error);
     console.error("Error response:", error.response);
     return Promise.reject(error);
-  }
+  },
 );
 
 function Auth({ isModel = false }) {
@@ -45,35 +45,34 @@ function Auth({ isModel = false }) {
       console.log("🌐 API Server URL:", ServerUrl);
       console.log("📍 Frontend URL:", window.location.origin);
       console.log("🔗 Full endpoint:", ServerUrl + "/api/auth/google");
-      
+
       const response = await signInWithPopup(auth, provider);
       let User = response.user;
       let name = User.displayName;
       let email = User.email;
-      
+
       console.log("✅ Firebase Auth successful");
       console.log("📧 User email:", email);
-      
+
       console.log("📤 Sending to backend:", {
         url: ServerUrl + "/api/auth/google",
         name,
         email,
       });
-      
+
       const result = await axios.post(
         ServerUrl + "/api/auth/google",
         { name, email },
-        { 
+        {
           withCredentials: true,
           headers: {
             "Content-Type": "application/json",
-          }
+          },
         },
       );
-      
+
       console.log("✅ Backend auth successful:", result.data);
       dispatch(setUserData(result.data.data || result.data));
-      
     } catch (error) {
       console.error("❌ Login Error Details:");
       console.error("Error type:", error.constructor.name);
@@ -83,7 +82,7 @@ function Auth({ isModel = false }) {
       console.error("Request URL:", error.request?.url);
       console.error("Request config:", error.config);
       console.error("Full error:", error);
-      
+
       let errorMsg = error.message;
       if (error.response?.data?.message) {
         errorMsg = error.response.data.message;
@@ -92,9 +91,10 @@ function Auth({ isModel = false }) {
       } else if (error.response?.status === 0 || error.code === "ERR_NETWORK") {
         errorMsg = "Cannot reach the backend server - Network Error";
       } else if (!error.response) {
-        errorMsg = "No response from server - Please check if backend is running";
+        errorMsg =
+          "No response from server - Please check if backend is running";
       }
-      
+
       alert("Login failed: " + errorMsg);
       dispatch(setUserData(null));
     }

@@ -104,7 +104,7 @@ app.get("/api/test", (req, res) => {
   console.log("🧪 Test endpoint called");
   console.log("Origin:", req.headers.origin);
   console.log("User-Agent:", req.headers["user-agent"]);
-  
+
   res.json({
     success: true,
     message: "API is working correctly",
@@ -122,7 +122,7 @@ app.post("/api/test/auth", (req, res) => {
   console.log("🧪 Test auth endpoint called");
   console.log("Request body:", req.body);
   console.log("Origin:", req.headers.origin);
-  
+
   res.json({
     success: true,
     message: "Auth endpoint is responding",
@@ -150,7 +150,7 @@ const server = app.listen(PORT, () => {
   console.log(`✅ Server running on port ${PORT}`);
   console.log(`📍 Server URL: ${baseUrl}`);
   console.log(`🌍 Environment: ${NODE_ENV}`);
-  
+
   // Connect to database (non-blocking, will retry on failure)
   connectDb().catch((err) => {
     console.error("Initial DB connection failed, retrying...", err.message);
