@@ -35,14 +35,20 @@ export const googleAuth = asyncHandler(async (req, res) => {
   }
 
   let token = await genToken(user._id);
-  res.cookie("token", token, {
-    httpOnly: true,
-    secure: true,
-    sameSite: "none",
-    maxAge: 24 * 60 * 60 * 1000, // 24 hours
-  });
 
-  console.log("✅ Token Set Successfully");
+  // Determine cookie security settings based on environment
+  const isProduction = process.env.NODE_ENV === "production";
+  const cookieOptions = {
+    httpOnly: true,
+    secure: isProduction,
+    sameSite: isProduction ? "none" : "lax",
+    path: "/",
+    maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days (matches JWT expiry)
+  };
+
+  res.cookie("token", token, cookieOptions);
+
+  console.log("✅ Token Set Successfully", cookieOptions);
 
   return res.status(200).json({
     success: true,
@@ -56,11 +62,18 @@ export const googleAuth = asyncHandler(async (req, res) => {
 });
 
 export const logOut = asyncHandler(async (req, res) => {
-  res.clearCookie("token", {
+  const isProduction = process.env.NODE_ENV === "production";
+  const cookieOptions = {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
-  });
+    secure: isProduction,
+    sameSite: isProduction ? "none" : "lax",
+    path: "/",
+  };
+
+  res.clearCookie("token", cookieOptions);
+
+  console.log("✅ User Logged Out Successfully");
+
   return res.status(200).json({
     success: true,
     message: "Logged out successfully",
