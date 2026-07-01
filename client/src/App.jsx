@@ -13,10 +13,21 @@ import InterviewReport from "./pages/InterviewReport";
 
 // Get API URL from environment or use default
 const getServerUrl = () => {
+  const envUrl = import.meta.env.VITE_API_URL?.trim();
+
   if (import.meta.env.PROD) {
-    return import.meta.env.VITE_API_URL || "https://intellix-h3la.onrender.com";
+    if (
+      envUrl &&
+      !/localhost|127\.0\.0\.1/i.test(envUrl) &&
+      !/intellix-ai-aditya\.onrender\.com/i.test(envUrl)
+    ) {
+      return envUrl;
+    }
+
+    return "https://intellix-h3la.onrender.com";
   }
-  return import.meta.env.VITE_API_URL || "http://localhost:8000";
+
+  return envUrl || "http://localhost:8000";
 };
 
 export const ServerUrl = getServerUrl();
