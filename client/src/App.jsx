@@ -15,12 +15,10 @@ import InterviewReport from "./pages/InterviewReport";
 const getServerUrl = () => {
   if (import.meta.env.PROD) {
     return (
-      import.meta.env.VITE_API_URL || "https://intellix-h3la.onrender.com"
+      import.meta.env.VITE_API_URL || "https://intellix-ai-aditya.onrender.com"
     );
   }
-  return (
-    import.meta.env.VITE_API_URL || "http://localhost:8000"
-  );
+  return import.meta.env.VITE_API_URL || "http://localhost:8000";
 };
 
 export const ServerUrl = getServerUrl();

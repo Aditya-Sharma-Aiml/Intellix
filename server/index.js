@@ -90,7 +90,7 @@ app.use(cookieParser());
 
 // Explicit OPTIONS handler for CORS preflight
 app.options(
-  "*",
+  /.*/,
   cors({
     origin: (origin, callback) => {
       if (!origin || allowedOrigins.includes(origin)) {
