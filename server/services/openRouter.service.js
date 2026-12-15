@@ -8,7 +8,7 @@ export const askAi = async (messages) => {
     const response = await axios.post(
       "https://openrouter.ai/api/v1/chat/completions",
       {
-        model: "gpt-3.5-turbo",
+        model: "openai/gpt-4o-mini",
         messages: messages,
         max_tokens: 2000,
       },

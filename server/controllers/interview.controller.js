@@ -5,6 +5,12 @@ import User from "../models/user.model.js";
 import Interview from "../models/interview.model.js";
 import { AppError, asyncHandler } from "../utils/errorHandler.js";
 import validator from "validator";
+import {
+  calculateInterviewScore,
+  calculateQuestionScore,
+  normalizeRating,
+  requireAiRating,
+} from "../utils/interviewScoring.js";
 
 export const analyzeResume = asyncHandler(async (req, res) => {
   if (!req.file) {
@@ -241,12 +247,12 @@ Score in 3 areas (0-10):
 2. Communication - language clarity
 3. Correctness - accuracy and relevance
 
+Score each area independently. Do not add the scores together. The server calculates the final score as their average.
 Return ONLY valid JSON:
 {
   "confidence": number,
   "communication": number,
   "correctness": number,
-  "finalScore": number,
   "feedback": "10-15 word feedback"
 }`,
     },
@@ -260,12 +266,22 @@ Return ONLY valid JSON:
     const aiResponse = await askAi(messages);
     const cleanJson = aiResponse.replace(/```json|```/g, "").trim();
     const parsed = JSON.parse(cleanJson);
+    const confidence = requireAiRating(parsed.confidence, "confidence");
+    const communication = requireAiRating(
+      parsed.communication,
+      "communication",
+    );
+    const correctness = requireAiRating(parsed.correctness, "correctness");
 
     question.answer = answer;
-    question.confidence = parsed.confidence;
-    question.communication = parsed.communication;
-    question.correctness = parsed.correctness;
-    question.score = parsed.finalScore;
+    question.confidence = confidence;
+    question.communication = communication;
+    question.correctness = correctness;
+    question.score = calculateQuestionScore({
+      confidence,
+      communication,
+      correctness,
+    });
     question.feedback = parsed.feedback;
 
     await interview.save();
@@ -275,7 +291,8 @@ Return ONLY valid JSON:
       data: { feedback: parsed.feedback },
     });
   } catch (error) {
-    throw new AppError(`Failed to evaluate answer: ${error.message}`, 500);
+    if (error.statusCode) throw error;
+    throw new AppError(`Failed to evaluate answer: ${error.message}`, 503);
   }
 });
 
@@ -295,13 +312,16 @@ export const finishInterview = asyncHandler(async (req, res) => {
   let totalCorrectness = 0;
 
   interview.questions.forEach((q) => {
-    totalScore += q.score || 0;
-    totalConfidence += q.confidence || 0;
-    totalCommunication += q.communication || 0;
-    totalCorrectness += q.correctness || 0;
+    q.score = calculateQuestionScore(q);
+    totalScore += q.score;
+    totalConfidence += normalizeRating(q.confidence);
+    totalCommunication += normalizeRating(q.communication);
+    totalCorrectness += normalizeRating(q.correctness);
   });
 
-  const finalScore = totalQuestions ? totalScore / totalQuestions : 0;
+  const finalScore = totalQuestions
+    ? Number((totalScore / totalQuestions).toFixed(1))
+    : 0;
   const avgConfidence = totalQuestions ? totalConfidence / totalQuestions : 0;
   const avgCommunication = totalQuestions
     ? totalCommunication / totalQuestions
@@ -339,7 +359,9 @@ export const getMyInterviews = asyncHandler(async (req, res) => {
 
   const interviews = await Interview.find({ userId: req.userId })
     .sort({ createdAt: -1 })
-    .select("role experience mode finalScore status createdAt")
+    .select(
+      "role experience mode finalScore status createdAt questions.confidence questions.communication questions.correctness",
+    )
     .limit(limit)
     .skip(skip);
 
@@ -348,7 +370,10 @@ export const getMyInterviews = asyncHandler(async (req, res) => {
   res.json({
     success: true,
     data: {
-      interviews,
+      interviews: interviews.map((interview) => ({
+        ...interview.toObject(),
+        finalScore: calculateInterviewScore(interview.questions),
+      })),
       pagination: {
         page,
         limit,
@@ -372,30 +397,31 @@ export const getInterviewReport = asyncHandler(async (req, res) => {
 
   const totalQuestions = interview.questions.length;
 
-  let totalConfidence = 0;
-  let totalCommunication = 0;
-  let totalCorrectness = 0;
-
-  interview.questions.forEach((q) => {
-    totalConfidence += q.confidence || 0;
-    totalCommunication += q.communication || 0;
-    totalCorrectness += q.correctness || 0;
-  });
-
-  const avgConfidence = totalQuestions ? totalConfidence / totalQuestions : 0;
-  const avgCommunication = totalQuestions
-    ? totalCommunication / totalQuestions
-    : 0;
-  const avgCorrectness = totalQuestions ? totalCorrectness / totalQuestions : 0;
+  const questionWiseScore = interview.questions.map((question) => ({
+    ...question.toObject(),
+    score: calculateQuestionScore(question),
+    confidence: normalizeRating(question.confidence),
+    communication: normalizeRating(question.communication),
+    correctness: normalizeRating(question.correctness),
+  }));
+  const averageRating = (field) =>
+    totalQuestions
+      ? Number(
+          (
+            questionWiseScore.reduce((total, question) => total + question[field], 0) /
+            totalQuestions
+          ).toFixed(1),
+        )
+      : 0;
 
   return res.json({
     success: true,
     data: {
-      finalScore: interview.finalScore,
-      confidence: Number(avgConfidence.toFixed(1)),
-      communication: Number(avgCommunication.toFixed(1)),
-      correctness: Number(avgCorrectness.toFixed(1)),
-      questionWiseScore: interview.questions,
+      finalScore: calculateInterviewScore(questionWiseScore),
+      confidence: averageRating("confidence"),
+      communication: averageRating("communication"),
+      correctness: averageRating("correctness"),
+      questionWiseScore,
     },
   });
 });
